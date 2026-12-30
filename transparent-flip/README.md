@@ -1,10 +1,22 @@
 # 倾转旋翼前空翻 · 透明控制与交互回放
 
-组合扰动下，仿真飞行器在触发后 **0.55 s** 经过倒飞，累计前翻 **359.94°**，**2.27 s** 起持续回稳。空翻期间叠加了外力与力矩冲击、固定模型偏差、带噪延迟观测，以及持续到回稳阶段的驱动增益下降。
+**[在线演示首页](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/)**　·　[多姿态悬停](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/hover/)　·　[360° 前空翻](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/flip/)
 
-**[打开演示文件](index.html)**，在 GitHub 文件页点击 **Download raw file**，保存为 `index.html` 后用浏览器打开。约 10.3 MiB，含两个机位的预渲染画面。单文件离线运行，无需服务器、网络、Python 或仿真器。
+组合扰动下，仿真飞行器在触发后 **0.55 s** 经过倒飞，累计前翻 **359.94°**，**2.27 s** 起持续回稳。空翻期间叠加了外力与力矩冲击、固定模型偏差、带噪延迟观测，以及持续到回稳阶段的驱动增益下降。点击下图观看回放，点击画面右上角的「湖谷」可切换到机场。
+
+[![暮色湖谷上空的前空翻和同步遥测，点击观看在线回放](online.webp)](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/flip/)
+
+[控制律](control.py) · [扰动与验收](experiment.py)
+
+<details>
+
+<summary>离线版与动画预览</summary>
+
+[打开离线演示文件](index.html)，在 GitHub 文件页点击 **Download raw file**，保存为 `index.html` 后用浏览器打开。约 10.3 MiB，含两个机位的预渲染画面。单文件离线运行，无需服务器、网络、Python 或仿真器。
 
 ![组合工况的半速回放。左侧按仿真姿态回放机体外形和旋翼倾转，右侧同步显示角度、位移和姿态跟踪误差。](preview.gif)
+
+</details>
 
 ## 怎样看这次空翻
 
