@@ -127,7 +127,7 @@
   function tick(now) {
     if (!playing) return;
     // Wait for both halves of the chosen manoeuvre before starting the clock.
-    if (!options.instrument && !window.Aircraft.ready()) {
+    if (!options.instrument && (window.FlightField.loading() || !window.Aircraft.ready())) {
       const wait = $("wait");
       if (window.Aircraft.failed()) {
         play(false);
@@ -153,6 +153,7 @@
   function play(on) {
     cancelAnimationFrame(raf);
     playing = on;
+    if (!on) draw();
     if (on && k === C.end) {
       k = 0;
       draw();

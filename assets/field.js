@@ -30,6 +30,9 @@
       if(requested!==key)return;
       failed=true;
       toggle.querySelector("span").textContent="重试";
+      toggle.title = "点击重试加载场景";
+      toggle.setAttribute("aria-label", toggle.title);
+      window.dispatchEvent(new Event("platechange"));
     };
     img.src="../assets/"+key+".webp";
   }
@@ -52,6 +55,12 @@
     ctx.fillRect(-1,-1,2,2);
     ctx.restore();
   }
-  window.FlightField={select,shadow,ready:()=>shown===requested&&!!shown};
+  // A missing plate is recoverable. The scene switch can retry without
+  // interrupting the controls, instruments or playback.
+  window.FlightField={
+    select, shadow,
+    ready:()=>shown===requested&&!!shown,
+    loading:()=>requested!==shown&&!failed
+  };
   select(0);
 })();

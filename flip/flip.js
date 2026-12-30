@@ -194,6 +194,12 @@ function tick(now){
   const dt=last?(now-last)/1000:0;last=now;
   const next=t+Math.min(.125,dt)*Number($("speed").value);
   const sheet=getSheet((trial*2+lens)*6+Math.floor(frameNumber(Math.min(5,next))/20));
+  if(FlightField.loading()){
+    $("wait").hidden=false;
+    $("wait").textContent="正在加载飞行场景…";
+    frameId=requestAnimationFrame(tick);
+    return;
+  }
   if(!sheet.complete||!sheet.naturalWidth){
     if(sheet.complete)pause();
     else frameId=requestAnimationFrame(tick);
@@ -210,7 +216,7 @@ function tick(now){
   render();frameId=requestAnimationFrame(tick);
 }
 function toggle(){
-  if(playing){pause();return}
+  if(playing){pause();render();return}
   if(preview||t>=5)t=-1;
   preview=false;
   playing=true;last=0;updatePlay();frameId=requestAnimationFrame(tick);
