@@ -750,9 +750,9 @@ dialog p {
   padding-top: 16px;
   margin-top: 20px;
 }
-@media (min-width: 1500px) {
+@media (min-width: 1061px) {
   .stage {
-    min-height: 500px;
+    min-height: clamp(450px, 35vw, 550px);
   }
 }
 @media (max-width: 1060px) {
@@ -1004,5 +1004,38 @@ dialog p {
   }
   .hero.zoom .reading b {
     font-size: 16px;
+  }
+}
+#display {
+  width: auto;
+  padding: 0 11px;
+  font-size: 12px;
+}
+#display[aria-pressed="true"] {
+  background: #153a44;
+  border-color: #235a69;
+  color: var(--cyan);
+}
+.hero:not(.instrument) .legend3 {
+  display: none;
+}
+@media (max-width: 520px) {
+  #display {
+    padding: 0 8px;
+  }
+  #display svg {
+    display: none;
+  }
+  .views {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .views button {
+    width: 31px;
+    height: 32px;
+  }
+  h1 {
+    font-size: 18px;
   }
 }

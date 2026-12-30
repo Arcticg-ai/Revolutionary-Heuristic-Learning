@@ -8,7 +8,8 @@
   const sliders = ["pulse", "loss", "bias"].map($);
   const stages = ["180° 倒悬", "90° 侧悬", "复合姿态", "自定义姿态"];
   const speeds = [1, 1.5, 2, 0.5];
-  const defaults = () => [0.68, 0.4];
+  // For the compound target, view from the other side to separate the two bows.
+  const defaults = (index) => (index === 2 ? [-0.31, 0.42] : [0.87, 0.42]);
   let options = C.initial(),
     data = C.both(options);
   let camera = defaults(),
@@ -33,6 +34,15 @@
     el.style.setProperty("--pct", (100 * (+el.value - +el.min)) / (+el.max - +el.min) + "%");
   }
   function ui() {
+    $("display").querySelector("span").textContent = options.instrument ? "飞行器" : "姿态仪";
+    $("display").setAttribute("aria-pressed", String(!!options.instrument));
+    $("hero").classList.toggle("instrument", !!options.instrument);
+    $("scene").setAttribute(
+      "aria-label",
+      options.instrument
+        ? "三维姿态仪，圆环和箭头显示当前旋转方向"
+        : "倾转旋翼飞行器外观示意，可拖动改变视角",
+    );
     $("sceneTitle").textContent = stages[preset];
     presets.forEach((btn, i) => btn.setAttribute("aria-pressed", String(preset === i)));
     angles.forEach((input, i) => (input.value = options.angles[i]));
@@ -135,6 +145,7 @@
     draw();
   }
   function choose(i) {
+    const autoView = camera.every((v, j) => v === defaults(preset)[j]);
     preset = i;
     if (i === 3) {
       play(false);
@@ -144,6 +155,7 @@
       return;
     }
     options.angles = [...C.profiles[i]];
+    if (autoView) camera = defaults(i);
     options.extra = [];
     k = 0;
     recompute();
@@ -220,6 +232,11 @@
     });
   }
   const scene = $("scene");
+  $("display").onclick = () => {
+    options.instrument = !options.instrument;
+    ui();
+    draw();
+  };
   scene.onpointerdown = (e) => {
     scene.setPointerCapture(e.pointerId);
     drag = [e.clientX, e.clientY, ...camera];
@@ -236,7 +253,7 @@
     drag = null;
   };
   $("center").onclick = () => {
-    camera = defaults();
+    camera = defaults(preset);
     draw();
   };
   function zoom() {

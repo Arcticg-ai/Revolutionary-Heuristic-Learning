@@ -11,6 +11,7 @@
     <title>Hover Lab · 姿态悬停实验室</title>
     <link rel="stylesheet" href="./demo/style.css" />
     <script defer src="./demo/control.js"></script>
+    <script defer src="./demo/illustration.js"></script>
     <script defer src="./demo/view.js"></script>
     <script defer src="./demo/app.js"></script>
   </head>
@@ -76,13 +77,20 @@
       <div class="workspace">
         <section class="card hero" id="hero" aria-label="姿态回放">
           <div class="stage">
-            <canvas id="scene" aria-label="三维姿态仪，圆环和箭头显示当前旋转方向"></canvas>
+            <canvas id="scene" aria-label="倾转旋翼飞行器外观示意，可拖动改变视角"></canvas>
             <div class="overview">
-              <div class="kicker">ATTITUDE &nbsp;/&nbsp; SO(3)</div>
+              <div class="kicker">TILTROTOR &nbsp;/&nbsp; SO(3)</div>
               <h1 id="sceneTitle">180° 倒悬</h1>
               <div class="phase"><i></i><span id="phase">初始悬停</span></div>
             </div>
             <div class="views">
+              <button id="display" aria-pressed="false" aria-label="切换姿态仪和飞行器">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m3 14 17-5M7 17h10" />
+                </svg>
+                <span>姿态仪</span>
+              </button>
               <button data-tip="复位视角" id="center" aria-label="复位视角">
                 <svg><use href="#i-cross" /></svg>
               </button>
@@ -230,7 +238,7 @@
       </div>
       <h3>用旋转向量跟踪姿态</h3>
       <p>
-        姿态仪沿四元数短弧转向目标。彩色轴代表当前朝向，浅色虚线代表目标方向。姿态误差取相对当前参考的最短旋转角，欧拉角只用于输入和读数。
+        飞行器沿四元数短弧转向目标。外形采用手绘示意，桨叶转动和倾转只表现运动方向。点右上角「姿态仪」可查看当前朝向的彩色轴和目标方向的虚线。姿态误差取相对当前参考的最短旋转角，欧拉角只用于输入和读数。
       </p>
       <h3>比较两次相同的冲击</h3>
       <p>

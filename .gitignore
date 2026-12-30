@@ -11,6 +11,7 @@
 /demo/*
 !/demo/style.css
 !/demo/control.js
+!/demo/illustration.js
 !/demo/view.js
 !/demo/app.js
 !/demo/test.js

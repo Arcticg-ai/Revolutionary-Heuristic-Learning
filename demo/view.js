@@ -1,4 +1,4 @@
-// Orthographic projection of a mathematical rotation frame. No external assets.
+// Orthographic view, optional attitude instrument and synchronized charts.
 (function (host) {
   "use strict";
   const C = host.HoverLab,
@@ -91,6 +91,10 @@
     fade.addColorStop(1, "#08121ec9");
     c.fillStyle = fade;
     c.fillRect(0, 0, w, h);
+    if (!options.instrument) {
+      host.drawExterior(c, w, h, row, { right, up, dir });
+      return;
+    }
     const frame = C.frame(row.q),
       goal = C.frame(C.exp(C.axis(options.angles)));
     const o = point([0, 0, 0]),
