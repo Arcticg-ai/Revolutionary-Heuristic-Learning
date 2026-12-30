@@ -1,12 +1,18 @@
-# Local simulations, compilers and caches
-output/
-build/
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
-.ruff_cache/
-*.partial
-*.part.mp4
-.DS_Store
-node_modules/
+# Explicit release allowlist. Keep unlisted files local.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/hover_core.py
+!/test_core.py
+!/requirements.txt
+!/demo/
+!/docs/
+/demo/*
+!/demo/style.css
+!/demo/control.js
+!/demo/view.js
+!/demo/app.js
+!/demo/test.js
+/docs/*
+!/docs/preview.webp
