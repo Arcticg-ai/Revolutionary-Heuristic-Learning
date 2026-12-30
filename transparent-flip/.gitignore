@@ -1,0 +1,9 @@
+# Add only the explicitly reviewed sources and the anonymous preview.
+*
+!.gitignore
+!README.md
+!index.html
+!preview.gif
+!control.py
+!experiment.py
+!test_demo.py
