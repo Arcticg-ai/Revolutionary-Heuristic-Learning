@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08121c">
+  <meta name="description" content="在浏览器中观看倾转旋翼无人机的多姿态悬停与 360° 前空翻，切换机位，查看扰动下的飞行曲线。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>倾转旋翼飞行实验室 · Flight Lab</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./assets/home.css">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="logo"><img src="./assets/mark.svg" width="39" height="39" alt="">FLIGHT LAB</div>
+    <a class="source" href="https://github.com/Arcticg-ai/Revolutionary-Heuristic-Learning" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><div class="kicker"><i></i> TILTROTOR &nbsp; / &nbsp; INTERACTIVE SIMULATION</div>
+      <h1>倾转旋翼飞行实验室</h1>
+      <p>选择一段飞行，切换机位或拖动时间轴，观察扰动下的姿态变化。</p>
+    </div>
+    <div class="flights">
+      <a class="flight hover" href="./hover/" aria-label="进入多姿态悬停演示">
+        <div class="frame">
+          <img class="field" alt="" src="./assets/apron-poster.webp" width="1024" height="614" fetchpriority="high">
+          <img class="shadow" alt="" src="./assets/level.webp">
+          <img class="craft" src="./assets/level.webp" alt="原机外观在机场停机坪上方悬停">
+          <span class="place"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11H3ZM7 20v-8h10v8M7 16h10"/></svg>山间机场</span>
+        </div>
+        <div class="details">
+          <div class="id">01 &nbsp; / &nbsp; HOVER</div>
+          <h2>多姿态悬停</h2>
+          <p>切换倒悬、侧悬和复合姿态，施加冲击，对比积分补偿前后的误差。</p>
+          <div class="entry">进入悬停实验 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+        </div>
+      </a>
+      <a class="flight flip" href="./flip/" aria-label="进入 360 度前空翻演示">
+        <div class="frame">
+          <img class="field" alt="" src="./assets/lake-poster.webp" width="1024" height="614" fetchpriority="high">
+          <img class="craft" src="./assets/turn.webp" alt="机头俯转的倾转旋翼无人机与日落时的高山湖泊">
+          <span class="place"><svg viewBox="0 0 24 24"><path d="M2 19 9 5l5 9 3-5 5 10H2ZM6 11l3 2 3-2"/></svg>暮色湖谷</span>
+        </div>
+        <div class="details">
+          <div class="id">02 &nbsp; / &nbsp; FRONT FLIP</div>
+          <h2>360° 前空翻</h2>
+          <p>回放起翻、倒飞和回稳，比较三种工况的俯仰角、位移与跟踪误差。</p>
+          <div class="entry">观看空翻回放 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer class="wrap"><span>Arcticg-ai &nbsp; / &nbsp; Revolutionary Heuristic Learning</span><span>场景渲染 &nbsp; Blender · Cycles</span></footer>
+</body>
+</html>

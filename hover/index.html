@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a101a" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>多姿态悬停 · 飞行实验室</title>
+    <link rel="stylesheet" href="./demo/style.css" />
+    <link rel="icon" href="../assets/mark.svg">
+    <link rel="stylesheet" href="../assets/field.css">
+    <link rel="preload" href="../assets/apron1.webp" as="image">
+    <script defer src="../assets/field.js"></script>
+    <script defer src="./demo/control.js"></script>
+    <script defer src="./demo/illustration.js"></script>
+    <script defer src="./demo/view.js"></script>
+    <script defer src="./demo/app.js"></script>
+  </head>
+  <body>
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20Z"
+        />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4.5 10a8 8 0 1 1 1 7" /></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.1" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 7h5m4 0h7M4 17h9m4 0h3" />
+        <circle cx="11" cy="7" r="2.1" />
+        <circle cx="15" cy="17" r="2.1" />
+      </symbol>
+      <symbol id="i-data" viewBox="0 0 24 24"><path d="M2 12h5l3-8 5 16 3-8h4" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap topbar">
+        <a href="../" class="lab-home" title="返回演示首页" aria-label="飞行实验室首页"><img alt="" src="../assets/mark.svg" width="37" height="37"><span>飞行实验室<small>FLIGHT LAB</small></span></a>
+        <nav>
+          <span class="status"><i></i>合成仿真</span>
+          <button id="info">
+            <svg><use href="#i-info" /></svg>控制原理
+          </button>
+          <a href="../flip/" class="other">前空翻</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="workspace">
+        <section class="card hero" id="hero" aria-label="姿态回放">
+          <div class="stage">
+            <span class="loading" id="wait" hidden role="status">正在加载飞行画面…</span>
+            <canvas id="scene" aria-label="倾转旋翼飞行器回放，左右拖动切换机位"></canvas>
+            <div class="overview">
+              <div class="kicker">HOVER &nbsp;/&nbsp; SO(3)</div>
+              <h1 id="sceneTitle">180° 倒悬</h1>
+              <div class="phase"><i></i><span id="phase">初始悬停</span></div>
+            </div>
+            <div class="views">
+            <button id="landscape" data-start="apron" aria-label="切换场景">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l5 9 3-5 5 10H2ZM6 12l3 2 3-2"/><circle cx="17.8" cy="5" r="2"/></svg><span>机场</span>
+            </button>
+              <button id="display" aria-pressed="false" aria-label="切换姿态仪和飞行器">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m3 14 17-5M7 17h10" />
+                </svg>
+                <span>姿态仪</span>
+              </button>
+              <button data-tip="切换到机位 2" id="center" aria-label="切换到机位 2">
+                <svg><use href="#i-cross" /></svg>
+                <span>机位 1</span>
+              </button>
+              <button data-tip="放大视图" id="fullscreen" aria-label="放大视图" aria-pressed="false">
+                <svg><use href="#i-fit" /></svg>
+              </button>
+            </div>
+            <div class="legend3">
+              <span><b class="x">X</b> 横滚</span><span><b class="y">Y</b> 俯仰</span
+              ><span><b class="z">Z</b> 偏航</span>
+            </div>
+            <span class="dragTip">左右拖动切换机位</span>
+            <div class="reading">
+              <div>
+                <span>横滚 <small>ROLL</small></span
+                ><b id="r"></b>
+              </div>
+              <div>
+                <span>俯仰 <small>PITCH</small></span
+                ><b id="p"></b>
+              </div>
+              <div>
+                <span>偏航 <small>YAW</small></span
+                ><b id="y"></b>
+              </div>
+            </div>
+          </div>
+          <div class="transport">
+            <button class="play" id="play" aria-label="播放">
+              <svg><use href="#i-play" /></svg>
+            </button>
+            <button id="rewind" aria-label="回到起点" data-tip="回到起点">
+              <svg><use href="#i-reset" /></svg>
+            </button>
+            <div class="scrub">
+              <input type="range" id="cursor" min="0" max="1200" value="0" aria-label="回放时间" />
+              <div id="markers"></div>
+            </div>
+            <div id="time"><b>0.00</b><span> / 12 s</span></div>
+            <button id="speed" aria-label="切换播放速度">1×</button>
+          </div>
+        </section>
+        <section class="card setup">
+          <div class="line">
+            <h2>
+              <svg><use href="#i-settings" /></svg>实验设置
+            </h2>
+            <button id="reset">
+              <svg><use href="#i-reset" /></svg>重置
+            </button>
+          </div>
+          <div class="presets" role="group" aria-label="目标姿态">
+            <button aria-pressed="true">倒悬</button><button>侧悬</button><button>复合</button
+            ><button>自定义</button>
+          </div>
+          <div class="angleInputs">
+            <label
+              >横滚<span
+                ><input type="number" id="roll" value="180" min="-180" max="180" step="1" />°</span
+              ></label
+            >
+            <label
+              >俯仰<span
+                ><input type="number" id="pitch" value="0" min="-90" max="90" step="1" />°</span
+              ></label
+            >
+            <label
+              >偏航<span
+                ><input type="number" id="yaw" value="0" min="-180" max="180" step="1" />°</span
+              ></label
+            >
+          </div>
+          <div class="knobs">
+            <label
+              ><span>脉冲强度 <output for="pulse"></output></span
+              ><input id="pulse" type="range" min="0" max="100" step="1"
+            /></label>
+            <label
+              ><span>驱动效率衰减 <output for="loss"></output></span
+              ><input id="loss" type="range" min="0" max="45" step="1"
+            /></label>
+            <label
+              ><span>模型参数偏差 <output for="bias"></output></span
+              ><input id="bias" type="range" min="-30" max="30" step="1"
+            /></label>
+          </div>
+          <label class="toggle"
+            >积分补偿 <input type="checkbox" id="integral" role="switch" checked
+          /></label>
+          <button id="kick">
+            <svg><use href="#i-bolt" /></svg><span id="kickLabel">施加一次冲击</span>
+          </button>
+        </section>
+      </div>
+
+      <section class="card response">
+        <div class="line">
+          <h2>
+            <svg><use href="#i-data" /></svg>扰动响应
+          </h2>
+          <div class="legends"><span class="on">开启积分</span><span class="off">关闭积分</span></div>
+          <button id="download">
+            <svg><use href="#i-download" /></svg>导出 CSV
+          </button>
+        </div>
+        <div class="plots">
+          <figure>
+            <figcaption>位置偏移 <b id="dist"></b><small>cm</small></figcaption>
+            <canvas id="distance" aria-label="三维位置误差随时间变化"></canvas>
+          </figure>
+          <figure>
+            <figcaption>姿态误差 <b id="angleValue"></b><small>°</small></figcaption>
+            <canvas id="angle" aria-label="与移动参考的夹角随时间变化"></canvas>
+          </figure>
+        </div>
+      </section>
+      <section class="card decision">
+        <div class="line">
+          <h2>
+            <svg><use href="#i-code" /></svg>单步控制分解
+          </h2>
+          <select id="channel" aria-label="控制通道">
+            <option>位置 X</option>
+            <option>位置 Y</option>
+            <option>位置 Z</option>
+            <option selected>转动 X</option>
+            <option>转动 Y</option>
+            <option>转动 Z</option>
+          </select>
+          <span id="units"></span>
+        </div>
+        <div id="terms"></div>
+      </section>
+      <footer>
+        <span>RHL &nbsp; / &nbsp; HOVER LAB</span><span>六通道合成算例 · 100 Hz · 本地计算</span>
+      </footer>
+    </main>
+
+    <dialog id="about" aria-labelledby="dialogTitle">
+      <div class="line">
+        <h2 id="dialogTitle">控制原理</h2>
+        <button id="close" aria-label="关闭">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <h3>用旋转向量跟踪姿态</h3>
+      <p>
+        倒悬、侧悬和复合姿态按参考轨迹回放预渲染的飞机画面，左右拖动可切换机位。坐标轴、角度和曲线同步显示受扰后的状态。点「姿态仪」可查看当前朝向和目标虚线。自定义姿态使用可自由旋转的姿态仪。
+      </p>
+      <h3>比较两次相同的冲击</h3>
+      <p>
+        第 4 秒施加短脉冲，第 7
+        秒加入持续载荷和驱动衰减。模型偏差会改变响应速度和驱动增益。点击「施加一次冲击」可叠加新脉冲。实线和虚线采用相同的扰动。
+      </p>
+      <h3>逐项查看控制量</h3>
+      <p>
+        积分状态反馈（LQI）把累计误差、瞬时误差、变化率和估计的执行器响应相加，最后施加饱和约束。拖动时间轴或点击曲线，即可查看该时刻的各项贡献。
+      </p>
+      <p class="note">
+        演示使用独立的六通道数学算例。所有曲线和读数由浏览器生成，未加载真实飞行器模型、设备参数或试验记录。
+      </p>
+    </dialog>
+  </body>
+</html>
