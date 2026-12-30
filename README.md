@@ -1,10 +1,22 @@
 # Hover Lab · 姿态悬停实验室
 
-[下载完整演示](https://github.com/Arcticg-ai/Revolutionary-Heuristic-Learning/archive/refs/heads/main.zip) · [Python 控制核心](hover_core.py) · [浏览器算例](demo/control.js)
+**[在线演示首页](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/)**　·　[多姿态悬停](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/hover/)　·　[360° 前空翻](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/flip/)
 
-**解压后双击 `index.html`，即可离线操作。** 选择倒悬、侧悬或复合姿态，左右拖动飞行器切换两个机位。自定义三个目标角时，页面切换到可自由旋转的姿态仪。点击误差曲线可以查看该时刻的控制量。
+点击下图进入悬停实验。选择倒悬、侧悬或复合姿态，左右拖动飞行器切换机位。点击画面右上角的「机场」切换到湖谷。自定义目标角时可自由旋转姿态仪，点击误差曲线可查看对应时刻的控制量。
+
+[![山间机场上方的多姿态悬停实验，点击进入在线演示](docs/online.webp)](https://arcticg-ai.github.io/Revolutionary-Heuristic-Learning/hover/)
+
+[Python 控制核心](hover_core.py) · [浏览器算例](demo/control.js)
+
+<details>
+
+<summary>离线版与动画预览</summary>
+
+[下载完整演示](https://github.com/Arcticg-ai/Revolutionary-Heuristic-Learning/archive/refs/heads/main.zip)，解压后双击根目录的 `index.html`。
 
 ![Hover Lab 合成演示，展示翻转、脉冲扰动、持续载荷以及开启和关闭积分补偿的误差曲线](docs/preview.webp)
+
+</details>
 
 ## 先做一次对照实验
 
