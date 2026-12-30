@@ -1039,3 +1039,34 @@ dialog p {
     font-size: 18px;
   }
 }
+.hero:not(.instrument) #center {
+  width: auto;
+  padding: 0 11px;
+  font-size: 12px;
+}
+.hero:not(.instrument) #center svg,
+.hero.instrument #center span,
+.hero.custom #display {
+  display: none;
+}
+@media (max-width: 520px) {
+  .hero:not(.instrument) #center {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 350px) {
+  .views {
+    gap: 4px;
+    right: 8px;
+  }
+  .overview {
+    left: 9px;
+  }
+  #display,
+  .hero:not(.instrument) #center {
+    padding: 0 5px;
+  }
+  h1 {
+    font-size: 17px;
+  }
+}

@@ -69,3 +69,33 @@ test("terms reconstruct bounded commands under extreme slider settings", () => {
       assert.ok(series.at(-1).distance < 0.5 && series.at(-1).angle < 0.25);
     }
 });
+
+test("the exterior stays synchronized and loops only its hold frames", () => {
+  const { frameAt, camera } = require("./illustration.js");
+  assert.equal(frameAt(0), 0);
+  assert.equal(frameAt(0.45), 12);
+  assert.equal(frameAt(1.85), 48);
+  assert.equal(frameAt(3.25), 84);
+  const frames = Array.from({ length: C.end + 1 }, (_, i) => frameAt(i / C.Hz));
+  assert.equal(new Set(frames).size, 96);
+  assert.ok(frames.every((n, i) => Number.isInteger(n) && n >= 0 && n < 96 && (i < 325 || n >= 84)));
+  for (const i of C.profiles.keys()) {
+    assert.notDeepEqual(camera(i, 0), camera(i, 1));
+    for (const view of [0, 1]) assert.ok(camera(i, view).every(Number.isFinite));
+  }
+});
+
+test("all offline camera sheets are available at their expected tile size", () => {
+  const fs = require("node:fs"),
+    path = require("node:path");
+  for (const profile of ["inverted", "side", "compound"])
+    for (const view of [1, 2])
+      for (const page of [1, 2]) {
+        const image = fs.readFileSync(
+          path.join(__dirname, "frames", profile + "-" + view + "-" + page + ".webp"),
+        );
+        assert.equal(image.toString("ascii", 8, 16), "WEBPVP8X");
+        assert.equal(image.readUIntLE(24, 3) + 1, 6 * 640);
+        assert.equal(image.readUIntLE(27, 3) + 1, 8 * 460);
+      }
+});

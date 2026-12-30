@@ -17,3 +17,17 @@
 !/demo/test.js
 /docs/*
 !/docs/preview.webp
+!/demo/frames/
+/demo/frames/*
+!/demo/frames/compound-1-1.webp
+!/demo/frames/compound-1-2.webp
+!/demo/frames/compound-2-1.webp
+!/demo/frames/compound-2-2.webp
+!/demo/frames/inverted-1-1.webp
+!/demo/frames/inverted-1-2.webp
+!/demo/frames/inverted-2-1.webp
+!/demo/frames/inverted-2-2.webp
+!/demo/frames/side-1-1.webp
+!/demo/frames/side-1-2.webp
+!/demo/frames/side-2-1.webp
+!/demo/frames/side-2-2.webp

@@ -63,7 +63,7 @@
     const small = w < 570;
     const center = [w / 2, small ? h * 0.49 : (h - 48) * 0.5];
     const size = Math.max(1, Math.min((h - (small ? 142 : 108)) * 0.39, w * 0.31));
-    const [a, b] = camera,
+    const [a, b] = options.instrument ? camera : host.Aircraft.camera(options.profile, options.view),
       ca = Math.cos(a),
       sa = Math.sin(a),
       cb = Math.cos(b),
@@ -92,7 +92,7 @@
     c.fillStyle = fade;
     c.fillRect(0, 0, w, h);
     if (!options.instrument) {
-      host.drawExterior(c, w, h, row, { right, up, dir });
+      host.Aircraft.draw(c, w, h, row, options, { right, up, dir });
       return;
     }
     const frame = C.frame(row.q),
