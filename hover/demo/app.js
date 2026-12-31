@@ -114,6 +114,7 @@
             ? "从第 9 秒施加冲击"
             : "施加一次冲击";
     if ($("kickLabel").textContent !== hint) $("kickLabel").textContent = hint;
+    FlightFilm.select(options.profile, view, row.t, options.instrument);
     V.scene($("scene"), row, options, camera);
     V.chart($("distance"), data, "distance", k, options);
     V.chart($("angle"), data, "angle", k, options);
@@ -126,23 +127,14 @@
   }
   function tick(now) {
     if (!playing) return;
-    // Wait for both halves of the chosen manoeuvre before starting the clock.
-    if (!options.instrument && (window.FlightField.loading() || !window.Aircraft.ready())) {
-      const wait = $("wait");
-      if (window.Aircraft.failed()) {
-        play(false);
-        wait.hidden = false;
-        wait.textContent = "画面加载失败，请刷新或切换至姿态仪";
-        return;
-      }
-      wait.hidden = false;
-      wait.textContent = "正在加载飞行画面…";
-      started = now;
-      startAt = k;
-      raf = requestAnimationFrame(tick);
+    const seconds=options.instrument
+      ? startAt/C.Hz + (now-started)*speeds[speed]/1000
+      : FlightFilm.time();
+    if (seconds === null) {
+      raf=requestAnimationFrame(tick);
       return;
     }
-    const next = C.clamp(startAt + Math.floor(((now - started) * speeds[speed] * C.Hz) / 1000), 0, C.end);
+    const next=C.clamp(Math.floor(seconds*C.Hz+.0001),0,C.end);
     if (k !== next) {
       k = next;
       draw();
@@ -153,7 +145,7 @@
   function play(on) {
     cancelAnimationFrame(raf);
     playing = on;
-    if (!on) draw();
+    if (!on) { FlightFilm.pause(); draw(); }
     if (on && k === C.end) {
       k = 0;
       draw();
@@ -163,6 +155,7 @@
       .setAttribute("href", on ? "#i-pause" : "#i-play");
     $("play").setAttribute("aria-label", on ? "暂停" : "播放");
     if (on) {
+      FlightFilm.play(k/C.Hz, speeds[speed]);
       started = performance.now();
       startAt = k;
       raf = requestAnimationFrame(tick);
@@ -234,7 +227,7 @@
   };
   $("kick").onclick = () => {
     if (options.pulse === 0) return;
-    if (k > C.end - C.Hz) k = 9 * C.Hz;
+    if (k > C.end - C.Hz) seek(9*C.Hz);
     options.extra.push(k / C.Hz);
     recompute();
     play(true);
@@ -262,12 +255,13 @@
     });
   }
   const scene = $("scene");
-  window.addEventListener("aircraftframe", draw);
-  window.addEventListener("platechange", draw);
+  window.addEventListener("filmstop",()=>play(false));
+  window.addEventListener("filmchange",draw);
   $("display").onclick = () => {
     showInstrument = !showInstrument;
     ui();
     draw();
+    if(playing)play(true);
   };
   scene.onpointerdown = (e) => {
     scene.setPointerCapture(e.pointerId);

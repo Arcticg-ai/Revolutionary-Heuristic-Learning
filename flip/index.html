@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>前空翻 · 飞行实验室</title>
 <link rel="stylesheet" href="./flip.css">
 
 <link rel="icon" href="../assets/mark.svg">
-    <link rel="stylesheet" href="../assets/field.css">
-    <link rel="preload" href="../assets/lake1.webp" as="image">
-    <script defer src="../assets/field.js"></script>
-    <script defer src="./flip.js"></script>
+    <link rel="stylesheet" href="../assets/runway.css">
+    <script defer src="../assets/runway.js"></script>
+    <script defer src="./flip.js?v=2"></script>
 </head>
 <body>
 <noscript>此回放需要浏览器启用 JavaScript。</noscript>
@@ -52,7 +51,7 @@
   <div class="grid">
     <div class="stage card" id="stage">
       <span class="loading" id="wait" hidden role="status">正在加载飞行画面…</span>
-      <canvas id="sky" role="img" aria-label="按仿真姿态回放的倾转旋翼外形。左右拖动画面调整播放时间。"></canvas>
+      <video id="flightFilm" data-demo="flip" muted playsinline preload="auto" disablepictureinpicture aria-label="倾转旋翼与场景同步渲染的飞行回放"></video>
       <div class="stage-bar">
         <div class="badge" id="status">姿态回放</div>
         <div class="actions">
@@ -168,7 +167,7 @@
       <code>τ = J α + ω × (J ω)</code>
       <button class="link" data-time="2.27">定位到组合工况回稳<svg><use href="#ic-arrow"/></svg></button></article>
   </div>
-  <div class="sheet card"><h2>读图说明</h2><p class="insight">演示读取三组经过降采样的仿真曲线。两个机位采用原版仿真渲染，保留镂空机架、半环形倾转臂、上下旋翼和尾桨。机体、倾转组件与桨叶的运动取自同一次仿真，桨叶按仿真中的缩放转速显示。累计前翻取自机头投影，跟踪误差由完整三维姿态计算。</p></div>
+  <div class="sheet card"><h2>读图说明</h2><p class="insight">演示读取三组经过降采样的仿真曲线。两个机位均由 Blender Cycles 将机体、场景和阴影逐帧渲染。机体、倾转组件与桨叶的运动取自同一次仿真，桨叶按仿真中的缩放转速显示。累计前翻取自机头投影，跟踪误差由完整三维姿态计算。</p></div>
 </section>
 </main>
 <dialog id="shortcuts">

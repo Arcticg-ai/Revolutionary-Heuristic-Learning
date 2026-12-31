@@ -46,7 +46,6 @@ h1{font-size:25px;letter-spacing:.025em;font-weight:650;line-height:1.4}
 .card{border:1px solid var(--edge);background:var(--surface);border-radius:16px;overflow:hidden}
 .stage{position:relative;min-height:clamp(438px,54vh,628px);isolation:isolate;background:#101d2e;cursor:grab;touch-action:pan-y}
 .stage.drag{cursor:grabbing}
-#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .stage-bar,.hud,.phase,.view{position:absolute}
 .stage-bar{left:22px;right:22px;top:19px;gap:10px;pointer-events:none}
 .badge{color:var(--aqua);font:600 12px/1.6 var(--mono);letter-spacing:.08em}

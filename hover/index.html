@@ -6,18 +6,16 @@
     <meta name="theme-color" content="#0a101a" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
     />
     <title>多姿态悬停 · 飞行实验室</title>
     <link rel="stylesheet" href="./demo/style.css" />
     <link rel="icon" href="../assets/mark.svg">
-    <link rel="stylesheet" href="../assets/field.css">
-    <link rel="preload" href="../assets/apron1.webp" as="image">
-    <script defer src="../assets/field.js"></script>
+    <link rel="stylesheet" href="../assets/runway.css">
+    <script defer src="../assets/runway.js"></script>
     <script defer src="./demo/control.js"></script>
-    <script defer src="./demo/illustration.js"></script>
-    <script defer src="./demo/view.js"></script>
-    <script defer src="./demo/app.js"></script>
+    <script defer src="./demo/view.js?v=2"></script>
+    <script defer src="./demo/app.js?v=2"></script>
   </head>
   <body>
     <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -67,6 +65,7 @@
         <section class="card hero" id="hero" aria-label="姿态回放">
           <div class="stage">
             <span class="loading" id="wait" hidden role="status">正在加载飞行画面…</span>
+            <video id="flightFilm" data-demo="hover" muted playsinline preload="auto" disablepictureinpicture aria-label="倾转旋翼与场景同步渲染的飞行回放"></video>
             <canvas id="scene" aria-label="倾转旋翼飞行器回放，左右拖动切换机位"></canvas>
             <div class="overview">
               <div class="kicker">HOVER &nbsp;/&nbsp; SO(3)</div>
@@ -97,6 +96,7 @@
               ><span><b class="z">Z</b> 偏航</span>
             </div>
             <span class="dragTip">左右拖动切换机位</span>
+          </div>
             <div class="reading">
               <div>
                 <span>横滚 <small>ROLL</small></span
@@ -111,7 +111,6 @@
                 ><b id="y"></b>
               </div>
             </div>
-          </div>
           <div class="transport">
             <button class="play" id="play" aria-label="播放">
               <svg><use href="#i-play" /></svg>
@@ -232,7 +231,7 @@
       </div>
       <h3>用旋转向量跟踪姿态</h3>
       <p>
-        倒悬、侧悬和复合姿态按参考轨迹回放预渲染的飞机画面，左右拖动可切换机位。坐标轴、角度和曲线同步显示受扰后的状态。点「姿态仪」可查看当前朝向和目标虚线。自定义姿态使用可自由旋转的姿态仪。
+        倒悬、侧悬和复合姿态按参考轨迹回放。Blender Cycles 将飞行器和周围场景一起渲染，左右拖动可切换机位。坐标轴、角度和曲线同步显示受扰后的状态。点「姿态仪」可查看当前朝向和目标虚线。自定义姿态使用可自由旋转的姿态仪。
       </p>
       <h3>比较两次相同的冲击</h3>
       <p>

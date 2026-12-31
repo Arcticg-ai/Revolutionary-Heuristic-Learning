@@ -63,7 +63,11 @@
     const small = w < 570;
     const center = [w / 2, small ? h * 0.49 : (h - 48) * 0.5];
     const size = Math.max(1, Math.min((h - (small ? 142 : 108)) * 0.39, w * 0.31));
-    const [a, b] = options.instrument ? camera : host.Aircraft.camera(options.profile, options.view),
+    const angle = options.instrument ? camera : [
+      ([43,37,32][options.profile]-[65,63,55][options.profile]*options.view)*Math.PI/180,
+      (options.view?15:12)*Math.PI/180,
+    ];
+    const [a,b] = angle,
       ca = Math.cos(a),
       sa = Math.sin(a),
       cb = Math.cos(b),
@@ -73,10 +77,25 @@
       dir = [ca * cb, -sa * cb, sb];
     const project = (p) => [center[0] + size * dot(p, right), center[1] - size * dot(p, up), dot(p, dir)];
     const point = (p) => project(add(row.pos, p));
-    host.FlightField.select(options.view);
-    document.getElementById("wait").hidden = true;
     if (!options.instrument) {
-      host.Aircraft.draw(c, w, h, row, options, { right, up, dir });
+      // The small attitude axes show the disturbed solution.
+      if (w>610 && h>315) {
+        const axes=C.frame(row.q).map((v,i)=>({x:dot(v,right),y:-dot(v,up),z:dot(v,dir),i}));
+        axes.sort((a,b)=>a.z-b.z);
+        c.save();
+        c.font="bold 11px monospace";
+        c.textAlign="center";
+        c.textBaseline="middle";
+        c.shadowColor="#00152a";
+        c.shadowBlur=3;
+        for (const a of axes) {
+          const tint=["#ff9966","#7eeaff","#5df4c4"][a.i];
+          stroke(c,[[54,h-50],[54+28*a.x,h-50+28*a.y]],tint,2);
+          c.fillStyle=tint;
+          c.fillText("XYZ"[a.i],54+39*a.x,h-50+39*a.y);
+        }
+        c.restore();
+      }
       return;
     }
     const frame = C.frame(row.q),

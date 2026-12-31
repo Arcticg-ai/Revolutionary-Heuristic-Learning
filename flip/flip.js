@@ -7,45 +7,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const traces=[{"name":"组合扰动","note":"外力与力矩叠加，驱动增益逐渐下降","passed":true,"turn":359.94,"peak":59.6,"error":7.02,"inverted":0.55,"settled":2.27,"errorAt":1.12,"pitch":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,9,16,26,38,54,72,92,113,136,160,184,208,231,254,276,296,313,328,339,348,354,358,360,360,360,359,359,359,359,359,359,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360],"distance":[0,1,1,2,2,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,6,9,14,20,27,34,42,48,54,58,59,59,58,55,51,47,44,42,40,38,37,37,36,35,34,32,30,28,25,23,20,18,15,13,11,9,8,7,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"tracking":[0.0,0.1,0.6,1.2,1.7,2.2,2.4,2.4,2.3,2.1,1.8,1.6,1.3,1.1,0.9,0.7,0.6,0.4,0.3,0.3,0.4,0.5,0.5,0.6,0.7,0.7,0.7,0.7,0.8,1.0,1.1,1.1,1.2,1.6,2.3,2.9,3.5,4.0,4.4,4.3,4.1,4.2,4.6,5.3,5.8,6.0,5.6,4.6,3.5,3.2,4.2,5.6,6.7,7.0,6.8,6.4,5.7,5.0,4.1,3.2,2.2,1.3,0.7,1.0,1.5,2.0,2.4,2.6,2.8,2.8,2.7,2.6,2.4,2.1,1.8,1.5,1.3,1.1,1.0,1.1,1.3,1.4,1.6,1.8,1.9,1.9,2.0,2.0,1.9,1.8,1.7,1.5,1.3,1.2,1.0,0.8,0.6,0.4,0.3,0.2,0.1,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.2,0.3,0.4,0.4,0.5,0.5,0.6,0.6,0.6,0.7,0.7,0.7,0.6,0.6,0.6,0.5,0.5,0.4,0.4,0.4,0.4,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4]},
 {"name":"标称工况","note":"无附加外扰或参数偏差","passed":true,"turn":360.0,"peak":61.3,"error":0.66,"inverted":0.56,"settled":1.12,"errorAt":0.15,"pitch":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,9,16,25,37,52,69,89,110,132,156,180,204,228,250,272,291,308,323,335,345,352,356,359,360,360,359,359,359,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360],"distance":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,7,12,17,24,32,40,47,53,58,61,61,59,55,49,42,34,26,19,13,8,5,3,3,3,3,3,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"tracking":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.4,0.6,0.7,0.5,0.2,0.1,0.2,0.4,0.4,0.6,0.6,0.6,0.5,0.4,0.4,0.4,0.3,0.4,0.4,0.3,0.4,0.4,0.4,0.4,0.4,0.5,0.5,0.6,0.7,0.6,0.6,0.5,0.4,0.3,0.3,0.2,0.2,0.2,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},
 {"name":"重度扰动","note":"姿态跟踪误差超过 15° 上限","passed":false,"turn":360.01,"peak":72.7,"error":17.06,"inverted":0.53,"settled":2.06,"errorAt":0.53,"pitch":[0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,14,24,37,51,67,84,104,126,149,173,197,220,243,264,285,303,319,332,342,349,354,358,359,360,360,359,359,360,360,360,360,360,359,359,359,359,360,360,360,360,361,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360],"distance":[0,1,1,1,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,3,5,9,15,22,30,39,47,55,62,68,71,73,72,71,69,66,63,61,59,57,56,56,56,55,55,54,52,50,47,44,40,36,32,27,23,19,16,13,10,9,7,6,5,4,4,3,3,3,2,2,2,2,2,2,2,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"tracking":[0.0,0.1,0.5,1.0,1.4,1.6,1.7,1.6,1.4,1.2,1.0,1.0,1.0,0.9,0.9,0.9,0.8,0.7,0.5,0.4,0.3,0.3,0.4,0.4,0.4,0.5,0.5,0.7,2.3,5.3,8.8,11.6,13.5,14.5,15.1,15.5,16.1,16.7,17.0,16.9,16.2,15.3,14.3,13.3,12.3,11.4,9.9,7.5,5.1,4.1,4.7,5.7,6.3,6.2,5.6,4.7,3.7,2.9,2.3,1.8,1.3,1.2,1.2,1.1,0.9,0.7,0.8,1.1,1.3,1.4,1.5,1.4,1.3,1.1,0.9,0.7,0.6,0.6,0.7,0.9,1.0,1.2,1.2,1.3,1.2,1.2,1.1,1.0,0.8,0.6,0.4,0.2,0.2,0.3,0.5,0.6,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.7,0.6,0.5,0.4,0.2,0.1,0.1,0.2,0.3,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.4,0.3,0.3,0.3,0.2,0.2,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.1,0.1,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1]}];
-// Pre-rendered views of the original airframe. Each sheet holds 20 frames.
-const sky=$('sky'), cache=new Map();
-let lens=0,activeSheet=-1;
-function getSheet(id){
-  if(cache.has(id))return cache.get(id);
-  const image=new Image();
-  image.onload=()=>{if(id===activeSheet)render()};
-  image.onerror=()=>{if(id===activeSheet)render()};
-  image.src='./frames/'+String(id).padStart(2,'0')+'.webp';
-  cache.set(id,image);
-  return image;
-}
-function frameNumber(time){
-  // 10 Hz before the trigger and during the hold, 50 Hz through the turn.
-  return clamp(Math.round(time<0?10*(1+time):time<1.5?10+50*time:85+10*(time-1.5)),0,119);
- }
-function drawExterior(g,cx,cy,r,time){
-  const frame=frameNumber(time);
-  const channel=trial*2+lens;
-  const id=channel*6+Math.floor(frame/20);
-  activeSheet=id;
-  const img=getSheet(id);
-  const local=frame%20;
-  if(id%6<5)getSheet(id+1);
-  if(local<=4&&id%6>0)getSheet(id-1);
-  for(const key of cache.keys())if(Math.abs(key-id)>1)cache.delete(key);
-  const waiting=$("wait");
-  waiting.hidden=!!img.naturalWidth;
-  if(!img.complete||!img.naturalWidth){
-    waiting.textContent=img.complete?'画面加载失败，请刷新重试':'正在加载飞行画面…';
-    return;
-  }
-  const w=img.naturalWidth/4,h=img.naturalHeight/5;
-  const dx=r*(lens?2.97:3.24),dy=dx*h/w;
-  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-  FlightField.shadow(g,sky.clientWidth,sky.clientHeight,cx,dx);
-  g.drawImage(img,(local%4)*w,Math.floor(local/4)*h,w,h,
-              cx-dx/2-.045*r,cy-dy/2-.045*r,dx,dy);
-}
+let lens=0;
 function surface(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
@@ -56,15 +18,6 @@ function surface(canvas){
   c.clearRect(0,0,w,h);
   return [c,w,h];
 }
-function paintStage(deg,seconds){
-  const [g,w,h]=surface(sky);
-  if(!w||!h)return;
-  const cx=w*.5, cy=h*(w<540?.462:.49), R=Math.min(h*.378,w*.338);
-
-  FlightField.select(lens);
-  drawExterior(g,cx,cy,R,seconds);
-}
-
 // The original simulation ran at 100 Hz. Only three rounded 25 Hz series
 // per trial are embedded here. References are generated analytically.
 const plotInfo=[
@@ -72,7 +25,7 @@ const plotInfo=[
   {key:'distance',max:80,top:80,unit:'cm',color:'#75b7ff',out:'distanceVal',limit:5},
   {key:'tracking',max:20,top:20,unit:'°',color:'#c3a4ff',out:'trackingVal',limit:15}
 ];
-let preview=true,trial=0,t=.12,playing=false,repeat=false,last=0,frameId=0;
+let preview=true,trial=0,t=.12,playing=false,repeat=false,frameId=0;
 const current=()=>traces[trial];
 const seekTime=x=>clamp(x,-1,5);
 function sample(series,time){
@@ -152,7 +105,7 @@ function readout(){
   const marks=all('#marks button');
   const active=marks.filter(m=>Number(m.dataset.at)<=t+.0001).pop();
   marks.forEach(m=>m.classList.toggle('active',m===active));
-  paintStage(angle,t);
+  FlightFilm.select(trial,lens,t+1);
   for(const config of plotInfo)chart(config);
 }
 function render(){if(!$('replay').hidden)readout()}
@@ -186,41 +139,33 @@ function updatePlay(){
   $('status').classList.toggle('paused',!playing&&!preview);
 }
 function pause(){
-  playing=false;cancelAnimationFrame(frameId);last=0;updatePlay();
+  playing=false;cancelAnimationFrame(frameId);FlightFilm.pause();updatePlay();
 }
 function seek(s){preview=false;t=seekTime(s);pause();render()}
-function tick(now){
+function tick(){
   if(!playing)return;
-  const dt=last?(now-last)/1000:0;last=now;
-  const next=t+Math.min(.125,dt)*Number($("speed").value);
-  const sheet=getSheet((trial*2+lens)*6+Math.floor(frameNumber(Math.min(5,next))/20));
-  if(FlightField.loading()){
-    $("wait").hidden=false;
-    $("wait").textContent="正在加载飞行场景…";
-    frameId=requestAnimationFrame(tick);
-    return;
+  const pos=FlightFilm.time();
+  if(pos!==null){
+    if(pos>=6){
+      if(!repeat){seek(5);return}
+      t=-1;
+      FlightFilm.play(0,Number($("speed").value));
+    } else t=pos-1;
+    render();
   }
-  if(!sheet.complete||!sheet.naturalWidth){
-    if(sheet.complete)pause();
-    else frameId=requestAnimationFrame(tick);
-    $("wait").hidden=false;
-    $("wait").textContent=sheet.complete?"画面加载失败，请刷新重试":"正在加载飞行画面…";
-    return;
-  }
-  $("wait").hidden=true;
-  t=next;
-  if(t>=5){
-    if(repeat)t=-1+((t+1)%6);
-    else{seek(5);return}
-  }
-  render();frameId=requestAnimationFrame(tick);
+  frameId=requestAnimationFrame(tick);
 }
 function toggle(){
   if(playing){pause();render();return}
   if(preview||t>=5)t=-1;
   preview=false;
-  playing=true;last=0;updatePlay();frameId=requestAnimationFrame(tick);
+  playing=true;
+  updatePlay();
+  FlightFilm.play(t+1,Number($("speed").value));
+  frameId=requestAnimationFrame(tick);
 }
+$("speed").addEventListener("change",()=>FlightFilm.setRate(Number($("speed").value)));
+window.addEventListener("filmstop",pause);
 function show(id){
   pause();
   for(const name of ['replay','stats','method'])$(name).hidden=name!==id;
@@ -287,7 +232,7 @@ for(const [name,n,passed,refused] of [['轻度',100,95,0],['中度',200,199,0],[
   for(const cell of [name,refused,n-refused-passed,passed+'/'+n])tr.insertCell().textContent=cell;
   tr.insertCell().innerHTML='<div class="percent"><div class="meter"><i style="--pct:'+pct+'"></i></div><span>'+pct+'</span></div>';
 }
-window.addEventListener("platechange",render);
+window.addEventListener("filmchange",render);
 const query = new URLSearchParams(location.search);
 const jump = query.has('t') && Number.isFinite(+query.get('t'));
 const autoplay = !jump && !matchMedia('(prefers-reduced-motion: reduce)').matches;
